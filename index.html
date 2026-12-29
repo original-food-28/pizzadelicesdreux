@@ -959,10 +959,15 @@ function renderBuilder(){
  form.innerHTML='';
  var livOuverte=livraisonOuverte();
  if(!livOuverte&&mode==='livraison'){mode='emporter';slots=[];cart=cart.filter(function(l){return l.kind!=='formule';});}
- var h=document.createElement('h3');h.innerHTML='1 · Comment tu la veux ? <span class="script">à emporter, solo ou livrée le midi</span>';form.appendChild(h);
- form.appendChild(chips(['À emporter — 1 achetée = 1 offerte','Solo — je ne veux qu\'une pizza','🛵 Livraison le midi (11 h 30–14 h) — formules DUO & TRIO, livraison incluse'],
-   [mode==='emporter'?0:mode==='solo'?1:2],
-   function(i){setMode(i===0?'emporter':i===1?'solo':'livraison');},null,livOuverte?[]:[2]));
+ var h=document.createElement('h3');h.innerHTML='1 · À emporter ou en livraison ?';form.appendChild(h);
+ form.appendChild(chips(['🥡 À emporter','🛵 Livraison le midi (11 h 30–14 h) — DUO & TRIO uniquement'],
+   [mode==='livraison'?1:0],
+   function(i){setMode(i===0?'emporter':'livraison');},null,livOuverte?[]:[1]));
+ if(mode!=='livraison'){
+  var hsub=document.createElement('h3');hsub.innerHTML='Tu veux quoi à emporter ?';form.appendChild(hsub);
+  form.appendChild(chips(['1 achetée = 1 offerte','Solo — je ne veux qu\'une pizza'],
+   [mode==='solo'?1:0],function(i){setMode(i===0?'emporter':'solo');}));
+ }
  if(!livOuverte){var livInfo=document.createElement('div');livInfo.className='pair-info';livInfo.setAttribute('role','status');
   livInfo.innerHTML='🛵 <span class="warn">'+MSG_LIVRAISON_FERMEE+'</span>';form.appendChild(livInfo);}
  if(mode==='solo'){
