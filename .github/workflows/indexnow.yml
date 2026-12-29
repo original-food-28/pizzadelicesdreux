@@ -1,0 +1,16 @@
+name: IndexNow
+on: workflow_dispatch
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pizza Delices
+        run: |
+          code=$(curl -s -o /tmp/out1 -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"pizzadelicesdreux.com","key":"b7e42f9a0c1d4e8f9a2b3c5d6e7f8012","keyLocation":"https://pizzadelicesdreux.com/b7e42f9a0c1d4e8f9a2b3c5d6e7f8012.txt","urlList":["https://pizzadelicesdreux.com/"]}')
+          echo "PIZZA_HTTP=$code"
+          cat /tmp/out1; echo
+      - name: Mister WOK
+        run: |
+          code=$(curl -s -o /tmp/out2 -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d '{"host":"misterwok.fr","key":"5d9c1a7e3b4f48a2c6d0e9f1a2b3c4d5","keyLocation":"https://misterwok.fr/5d9c1a7e3b4f48a2c6d0e9f1a2b3c4d5.txt","urlList":["https://misterwok.fr/"]}')
+          echo "MISTERWOK_HTTP=$code"
+          cat /tmp/out2; echo
