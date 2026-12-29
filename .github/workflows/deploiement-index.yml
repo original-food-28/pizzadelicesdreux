@@ -1,0 +1,19 @@
+name: Deploiement index
+on:
+  push:
+    branches: [main]
+    paths: ['prototype-site-pizza-delices-2.html']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f prototype-site-pizza-delices-2.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Mettre a jour index.html (encadre composition menu/commande seulement)"
+          git push
