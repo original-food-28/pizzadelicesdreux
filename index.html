@@ -336,7 +336,7 @@ body.drawer-open .recette-detail{opacity:0;transform:translateY(calc(100% + 40px
 .line .pr{font-family:Anton;font-size:21px;color:var(--or);white-space:nowrap}
 .line .rm{background:none;border:2px solid #555;color:#ccc;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:900;flex:none}
 .line .rm:hover{border-color:var(--rouge);color:#ff8b90}
-.qty{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}
 .qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--or);background:none;color:var(--or);font-size:19px;font-weight:900;cursor:pointer;line-height:1}
 .qty b{min-width:20px;text-align:center}
 .drawer .foot-cart{padding:18px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:3px solid var(--or);background:#0a0a0a}
@@ -349,6 +349,37 @@ body.drawer-open .recette-detail{opacity:0;transform:translateY(calc(100% + 40px
 .vide-cart{text-align:center;color:#bdb59f;font-weight:700;line-height:1.6;padding:36px 10px}
 .toast{position:fixed;left:50%;bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--or);color:#111;font-weight:900;padding:13px 22px;border-radius:20px;border:3px solid #111;box-shadow:0 5px 0 #111;z-index:75;opacity:0;pointer-events:none;transition:all .25s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- Suppléments par pizza (cheesy crust…) + menu midi : choix guidé ---- */
+.line .inf .supp{color:var(--or);font-weight:800}
+.supp-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.supp-rm{background:rgba(244,210,43,.12);border:2px solid var(--or);color:var(--or);border-radius:999px;padding:5px 11px;font-family:Archivo;font-weight:800;font-size:12.5px;cursor:pointer;transition:all .15s}
+.supp-rm:hover{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.choix-ov{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:88;opacity:0;pointer-events:none;transition:opacity .25s}
+.choix-ov.open{opacity:1;pointer-events:auto}
+.choix{position:fixed;z-index:89;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(560px,calc(100vw - 28px));max-height:min(88svh,780px);overflow-y:auto;background:#141414;color:#fff;border:3px solid var(--or);border-radius:26px;box-shadow:9px 9px 0 var(--rouge);padding:26px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;pointer-events:none;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.choix.open{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.choix .close{position:absolute;top:14px;right:14px;background:var(--rouge);color:#fff;border:3px solid #111;width:42px;height:42px;border-radius:50%;font-size:18px;font-weight:900;cursor:pointer;z-index:2}
+.choix-cat{font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.09em;color:var(--or)}
+.choix h3{font-size:clamp(28px,6vw,38px);color:#fff;margin:6px 44px 10px 0}
+.choix-sous{font-weight:700;line-height:1.55;color:#e8e2d0;margin-bottom:16px}
+.choix-sous b{color:var(--or)}
+.choix-list{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px}
+.choix-item{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;background:#1f1f1f;color:#fff;border:3px solid #3a3a3a;border-radius:18px;padding:14px 16px;font-family:Archivo;font-weight:900;font-size:16.5px;cursor:pointer;transition:border-color .15s,transform .15s;min-height:56px;width:100%}
+.choix-item small{display:block;color:#bdb59f;font-weight:700;font-size:13px;margin-top:2px}
+.choix-item b{font-family:Anton,Impact,sans-serif;font-weight:400;color:var(--or);font-size:19px;white-space:nowrap}
+.choix-item:hover:not(:disabled){border-color:var(--or);transform:translateY(-2px)}
+.choix-item:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.choix-item:disabled{opacity:.55;cursor:default}
+.choix-item:disabled b{font-family:Archivo,sans-serif;font-weight:900;font-size:13px;color:#9be15d}
+.choix-note{font-weight:700;line-height:1.55;color:#cfc9b8;font-size:14px;margin:4px 0 16px}
+.choix .recette-group{color:#c9a94a}
+.choix .chip.sel{border-color:var(--or)}
+.choix-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.choix-actions .btn{flex:1;justify-content:center;font-size:14px;padding:13px 16px}
+.choix-cancel{background:transparent;color:#fff;border-color:#555;box-shadow:0 5px 0 #000}
+body.choix-open .recette-detail{opacity:0;pointer-events:none}
+@media(max-width:640px){.choix{top:auto;bottom:0;left:0;right:0;width:auto;transform:translateY(105%);border-radius:26px 26px 0 0;border-bottom:none;max-height:90svh;padding:22px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.choix.open{transform:none}}
 .bol .mini-lines{list-style:none;margin:14px 0;font-weight:700;line-height:1.55;color:#e8e2d0}
 .bol .mini-lines li{padding:7px 0;border-bottom:2px dashed #333;display:flex;justify-content:space-between;gap:12px}
 .bol .mini-lines .warn{color:#ff8b90}
@@ -531,6 +562,8 @@ Instagram <a href="https://www.instagram.com/pizza.delices" target="_blank" rel=
 <div class="err-box" id="drawerErr" role="alert"></div>
 </div>
 </aside>
+<div class="choix-ov" id="choixOv"></div>
+<div class="choix" id="choix" role="dialog" aria-modal="true" aria-labelledby="choixTitre" aria-hidden="true"><button class="close" id="choixClose" type="button" aria-label="Fermer">✕</button><div id="choixBody"></div></div>
 <div class="ing-fiche" id="ingFiche" role="status" aria-live="polite"><button class="ing-close" id="ingClose" type="button" aria-label="Fermer la composition">✕</button><p class="ing-cat" id="ingCat"></p><h4 id="ingName"></h4><div id="ingBody"></div><p class="ing-foot" id="ingFoot"></p></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="recette-detail" id="recetteDetail" aria-live="polite"></div>
@@ -553,7 +586,7 @@ var d=document.createElement('div');d.className='plat';d.dataset.cat=cat;
 var EXTRA_CODES={'Cheesy crust':'cheesy-crust','Canette 33 cl':'canette','Bouteille 1,25 L à 1,75 L':'bouteille','Tiramisu':'tiramisu','Menu midi':'menu-midi-pizza'};
 var addBtn='';
 if(cat==='panizza'){var ec=p[0].indexOf('Panizza')===0?'panizza':EXTRA_CODES[p[0]];
- if(ec)addBtn='<button class="add-btn" type="button" data-add-extra="'+ec+'" data-note="'+(ec==='panizza'?p[0]:'')+'" aria-label="Ajouter '+p[0]+' au panier">+</button>';}
+ if(ec)addBtn='<button class="add-btn" type="button" data-add-extra="'+ec+'" data-note="'+(ec==='panizza'?p[0]:'')+'" aria-label="'+(ec==='cheesy-crust'?'Ajouter un cheesy crust sur une pizza du panier':ec==='menu-midi-pizza'?'Composer un menu midi : choisir ta pizza et ta boisson':'Ajouter '+p[0]+' au panier')+'">+</button>';}
 else addBtn='<button class="add-btn" type="button" data-add-pizza="'+p[0]+'" aria-label="Ajouter la pizza '+p[0]+' au panier">+</button>';
 d.tabIndex=0;d.setAttribute('aria-label','Voir la composition : '+p[0]);
 d.innerHTML='<span class="n">'+p[0]+'</span><span class="d">'+p[1]+'</span>'+(p[2]?'<span class="p">'+p[2]+'</span>':'')+'<span class="voir">Dedans ?</span>'+addBtn;
@@ -568,7 +601,13 @@ document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('act')}
    validés côté serveur par panier-square.php, qui crée le lien de
    paiement Square. À emporter : 1 achetée = 1 offerte par paires de
    même taille (2 Senior 16 €, 2 Méga 22 €), aucun prix à la pièce.
-   En livraison : formules DUO / TRIO fixes. */
+   En livraison : formules DUO / TRIO fixes.
+   Suppléments par pizza (cheesy crust +2 €) : le client choisit sur
+   quelle pizza du panier l'ajouter ; la ligne du supplément part
+   juste après cette pizza, avec une note claire (« Sur la pizza
+   Senior Savoyarde ») pour que le ticket Square se lise sans doute.
+   Menu midi 10 € : pizza et boisson choisies par le client, portées
+   dans la note de la ligne (« Pizza Savoyarde + Canette Cola »). */
 var ENDPOINT='https://original-food.info/bot/panier-square.php';
 var CAT_LABELS={classiques:'Les Classiques',extremes:'Les Extrêmes',carnivores:'Les Carnivores',speciales:'Les Spéciales',globes:'Globe-Trotters'};
 var TAILLES={senior:{code:'pizza-senior',label:'Senior',pair:1600,solo:1000},mega:{code:'pizza-mega',label:'Méga',pair:2200,solo:1500}};
@@ -578,12 +617,15 @@ var FORMULES_LIV=[
  {code:'trio-senior-livraison',label:'TRIO Senior livré',cents:3200,n:3},
  {code:'trio-mega-livraison',label:'TRIO Méga livré',cents:4400,n:3}];
 var EXTRAS=[
- {code:'menu-midi-pizza',label:'Menu midi pizza + canette',cents:1000},
+ {code:'menu-midi-pizza',label:'Menu midi pizza + canette',cents:1000,menuMidi:true},
  {code:'panizza',label:'Panizza',cents:500},
- {code:'cheesy-crust',label:'Cheesy crust (par pizza)',cents:200},
+ {code:'cheesy-crust',label:'Cheesy crust (par pizza)',labelCourt:'Cheesy crust',cents:200,perPizza:true},
  {code:'canette',label:'Canette 33 cl',cents:180},
  {code:'bouteille',label:'Bouteille',cents:300},
  {code:'tiramisu',label:'Tiramisu',cents:350}];
+/* Boissons du menu midi (canette 33 cl incluse) : catégories génériques,
+   à ajuster selon le frigo du moment. */
+var BOISSONS=['Cola','Cola zéro','Orange','Citron','Thé glacé','Eau'];
 var mode='emporter',tailleSel='senior',formuleSel=0,slots=[],cart=[],nextId=1,recetteFocus=null,recetteApercu=null,dernierPointeur='mouse';
 var form=document.getElementById('compForm');
 function fmt(c){return (c/100).toFixed(2).replace('.',',')+' €';}
@@ -598,44 +640,195 @@ function totalCents(){var total=0;
  Object.keys(TAILLES).forEach(function(t){total+=mode==='solo'
    ?pizzasOf(t).length*TAILLES[t].solo
    :Math.ceil(pizzasOf(t).length/2)*TAILLES[t].pair;});
- cart.forEach(function(l){if(l.kind!=='pizza')total+=l.cents*l.qty;});
+ cart.forEach(function(l){if(l.kind!=='pizza')total+=l.cents*l.qty;total+=suppCents(l);});
  return total;}
-function cartCount(){return cart.reduce(function(a,l){return a+l.qty;},0);}
+function cartCount(){return cart.reduce(function(a,l){return a+l.qty+(l.supplements||[]).length;},0);}
 function payable(){return cart.length>0&&unpairedTailles().length===0&&totalCents()>0;}
 
 /* Lignes affichées : la 1re pizza d'une paire porte le prix des 2,
    la 2e est offerte. Aucun prix à la pièce n'apparaît. */
+/* Suppléments rattachés à une pizza précise (cheesy crust…) :
+   stockés sur la ligne de la pizza / formule / menu midi visée,
+   affichés sous elle, et envoyés juste après elle au paiement. */
+function suppExtra(code){return EXTRAS.filter(function(x){return x.code===code;})[0];}
+function suppCents(l){return (l.supplements||[]).reduce(function(a,s){
+ var e=suppExtra(s.code);return a+(e?e.cents:0);},0);}
+function suppNom(s){var e=suppExtra(s.code);return e?(e.labelCourt||e.label):s.code;}
+function suppCibleTxt(l,s){return l.kind==='pizza'?suppNom(s):suppNom(s)+' sur la pizza '+s.recette;}
+function suppSubHTML(l){return (l.supplements||[]).map(function(s){
+ return '<span class="supp">🧀 '+esc(suppCibleTxt(l,s))+' (+'+fmt(suppExtra(s.code).cents)+')</span>';}).join('<br>');}
+function suppWa(l){return (l.supplements||[]).map(function(s){
+ return ' + '+suppNom(s).toLowerCase()+(l.kind==='pizza'?'':' sur la pizza '+s.recette)
+  +' (+'+fmt(suppExtra(s.code).cents)+')';}).join('');}
+/* Note portée sur le ticket Square pour la ligne du supplément. */
+function suppNote(l,s){
+ if(l.kind==='pizza'){var pizzas=cart.filter(function(x){return x.kind==='pizza';});
+  var dup=pizzas.filter(function(x){return x.taille===l.taille&&x.note===l.note;}).length>1;
+  return 'Sur la pizza '+TAILLES[l.taille].label+' '+l.note+(dup?' (pizza n°'+(pizzas.indexOf(l)+1)+')':'');}
+ if(l.kind==='formule'){var recettes=l.note.split(' + ');
+  var dupF=recettes.filter(function(r){return r===s.recette;}).length>1;
+  return 'Sur la pizza '+s.recette+' de la formule '+l.name
+   +(dupF?' (pizza n°'+(s.slot+1)+' de la formule)':'');}
+ return 'Sur la pizza '+s.recette+' du menu midi';}
+function suppList(l){return (l.supplements||[]).map(function(s,i){
+ return {idx:i,label:suppCibleTxt(l,s)};});}
+
 function displayLines(){var out=[],seen={senior:0,mega:0};
  cart.forEach(function(l){
+  var supp=suppSubHTML(l),suppHtml=supp?'<br>'+supp:'',sc=suppCents(l);
   if(l.kind==='pizza'&&mode==='solo'){out.push({line:l,title:'Pizza '+TAILLES[l.taille].label+' — '+l.note,
-     sub:'Solo — une seule pizza, à emporter',cents:TAILLES[l.taille].solo,
-     wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+' en solo ('+fmt(TAILLES[l.taille].solo)+')'});}
+     sub:'Solo — une seule pizza, à emporter'+suppHtml,cents:TAILLES[l.taille].solo+sc,supps:suppList(l),
+     wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+' en solo'+suppWa(l)+' ('+fmt(TAILLES[l.taille].solo+sc)+')'});}
   else if(l.kind==='pizza'){var i=seen[l.taille]++,pair=TAILLES[l.taille].pair,last=i===pizzasOf(l.taille).length-1;
    if(i%2===0)out.push({line:l,title:'Pizza '+TAILLES[l.taille].label+' — '+l.note,
-     sub:last?'<span class="warn">Ajoute ta pizza offerte !</span>':'1 achetée = 1 offerte, les 2 pour '+fmt(pair),
-     cents:pair,wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+' ('+fmt(pair)+' les 2)'});
+     sub:(last?'<span class="warn">Ajoute ta pizza offerte !</span>':'1 achetée = 1 offerte, les 2 pour '+fmt(pair))+suppHtml,
+     cents:pair+sc,supps:suppList(l),
+     wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+suppWa(l)+' ('+fmt(pair+sc)+' les 2)'});
    else out.push({line:l,title:'Pizza '+TAILLES[l.taille].label+' — '+l.note,
-     sub:'<span class="offerte">Offerte 🎁</span>',cents:0,wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+' (offerte)'});}
-  else out.push({line:l,title:l.name+(l.note?' — '+l.note:''),sub:'',cents:l.cents*l.qty,
-     wa:l.qty+' × '+l.name+(l.note?' ('+l.note+')':'')+' — '+fmt(l.cents*l.qty)});});
+     sub:'<span class="offerte">Offerte 🎁</span>'+suppHtml,cents:sc,supps:suppList(l),
+     wa:'Pizza '+TAILLES[l.taille].label+' '+l.note+' (offerte)'+suppWa(l)});}
+  else out.push({line:l,title:l.name+(l.note?' — '+l.note:''),sub:supp,cents:l.cents*l.qty+sc,supps:suppList(l),
+     wa:l.qty+' × '+l.name+(l.note?' ('+l.note+')':'')+suppWa(l)+' — '+fmt(l.cents*l.qty+sc)});});
  return out;}
 
 function addPizza(recette,taille){
  if(mode==='livraison')setMode('emporter',true);
- var remplacee=false;
+ var remplacee=false,suppPerdu=false;
  if(mode==='solo'){remplacee=cart.some(function(l){return l.kind==='pizza';});
+  suppPerdu=cart.some(function(l){return l.kind==='pizza'&&(l.supplements||[]).length;});
   cart=cart.filter(function(l){return l.kind!=='pizza';});}
  cart.push({id:nextId++,kind:'pizza',code:TAILLES[taille].code,taille:taille,note:recette,qty:1,cents:0});
  renderAll();bump();
- if(mode==='solo'){toast((remplacee?'Solo : ta pizza est remplacée par la ':'Pizza ')+TAILLES[taille].label+' '+recette+' en solo — '+fmt(TAILLES[taille].solo)+', prête à payer.');return;}
+ if(mode==='solo'){toast((remplacee?'Solo : ta pizza est remplacée par la ':'Pizza ')+TAILLES[taille].label+' '+recette+' en solo — '+fmt(TAILLES[taille].solo)+', prête à payer.'+(suppPerdu?' Le cheesy crust de l\'ancienne pizza est retiré.':''));return;}
  var n=pizzasOf(taille).length;
  toast(n%2===1?'Pizza '+TAILLES[taille].label+' '+recette+' ajoutée — choisis ta pizza offerte !'
               :'Pizza offerte ajoutée 🎁 Les 2 '+TAILLES[taille].label+' pour '+fmt(TAILLES[taille].pair)+'.');}
 function addExtra(code,note){
  var e=EXTRAS.filter(function(x){return x.code===code;})[0];if(!e)return;
+ if(e.perPizza){openSuppChooser(e);return;}
+ if(e.menuMidi){openMenuMidi(e);return;}
  var cur=cart.filter(function(l){return l.kind==='extra'&&l.code===code&&(l.note||'')===(note||'');})[0];
  if(cur)cur.qty++;else cart.push({id:nextId++,kind:'extra',code:code,name:e.label,note:note||'',cents:e.cents,qty:1});
  renderAll();bump();toast(e.label+(note?' '+note:'')+' ajouté au panier.');}
+
+/* ---- Choix guidé : « Tu l'ajoutes sur quelle pizza ? » ---- */
+function openChoix(){document.body.classList.add('choix-open');
+ document.getElementById('choix').classList.add('open');
+ document.getElementById('choix').setAttribute('aria-hidden','false');
+ document.getElementById('choixOv').classList.add('open');}
+function closeChoix(){document.body.classList.remove('choix-open');
+ document.getElementById('choix').classList.remove('open');
+ document.getElementById('choix').setAttribute('aria-hidden','true');
+ document.getElementById('choixOv').classList.remove('open');}
+document.getElementById('choixClose').addEventListener('click',closeChoix);
+document.getElementById('choixOv').addEventListener('click',closeChoix);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChoix();});
+function choixFocus(){var b=document.querySelector('#choixBody .choix-item:not(:disabled),#choixBody .chip,#choixCancel');
+ if(b)b.focus({preventScroll:true});}
+
+/* Toutes les pizzas présentes dans le panier : à emporter / solo,
+   celles des formules livraison, et celle du menu midi. */
+function pizzaTargets(extra){
+ var targets=[],seen={senior:0,mega:0};
+ cart.forEach(function(l){
+  if(l.kind==='pizza'){var i=seen[l.taille]++;
+   targets.push({line:l,slot:null,recette:l.note,
+    titre:'Pizza '+TAILLES[l.taille].label+' — '+l.note,
+    sub:mode==='solo'?'Solo — une seule pizza, à emporter'
+      :i%2===1?'Offerte 🎁 — 1 achetée = 1 offerte'
+      :i===pizzasOf(l.taille).length-1?'Pense à ajouter ensuite ta pizza offerte !'
+      :'1 achetée = 1 offerte',
+    deja:(l.supplements||[]).filter(function(s){return s.code===extra.code;}).length>=1});}
+  else if(l.kind==='formule'){l.note.split(' + ').forEach(function(r,slot){
+   targets.push({line:l,slot:slot,recette:r,titre:'Pizza — '+r,
+    sub:l.name+' · livraison'+(l.qty>1?' · ×'+l.qty:''),
+    deja:(l.supplements||[]).filter(function(s){return s.code===extra.code&&s.slot===slot;}).length>=l.qty});});}
+  else if(l.code==='menu-midi-pizza'){
+   targets.push({line:l,slot:null,recette:l.menuRecette,titre:'Pizza — '+l.menuRecette,
+    sub:'Menu midi 10 €'+(l.qty>1?' · ×'+l.qty:''),
+    deja:(l.supplements||[]).filter(function(s){return s.code===extra.code;}).length>=l.qty});}
+ });
+ if(targets.length>1)targets.forEach(function(t,i){
+  t.titre='Pizza n°'+(i+1)+' · '+t.titre.replace(/^Pizza (— )?/,'');});
+ return targets;}
+function attachSupplement(extra,t){
+ if(!t.line.supplements)t.line.supplements=[];
+ t.line.supplements.push({code:extra.code,recette:t.recette,slot:t.slot});
+ closeChoix();renderAll();bump();
+ toast((extra.labelCourt||extra.label)+' ajouté sur ta pizza '
+  +(t.line.kind==='pizza'?TAILLES[t.line.taille].label+' ':'')+t.recette
+  +' 🧀 +'+fmt(extra.cents)+' — c\'est écrit sur le ticket.');
+ openDrawer();}
+function openSuppChooser(extra){
+ var body=document.getElementById('choixBody'),targets=pizzaTargets(extra);
+ var html='<p class="choix-cat">🧀 '+esc(extra.labelCourt||extra.label)+' · +'+fmt(extra.cents)+' par pizza</p>'
+  +'<h3 id="choixTitre">Tu l\'ajoutes sur quelle pizza ?</h3>';
+ if(!targets.length){
+  html+='<p class="choix-sous">'+(slots.length
+    ?'Ajoute d\'abord ta formule livraison au panier, puis reviens choisir ton '+(extra.labelCourt||extra.label).toLowerCase()+' : on te demandera sur quelle pizza le mettre.'
+    :'Ajoute d\'abord une pizza à ton panier — à emporter, en solo, en formule livraison ou en menu midi — puis reviens choisir ton '+(extra.labelCourt||extra.label).toLowerCase()+'.')
+   +'</p><div class="choix-actions"><button class="btn btn-square" id="choixGo" type="button">Choisir mes pizzas</button>'
+   +'<button class="btn choix-cancel" id="choixCancel" type="button">Annuler</button></div>';
+  body.innerHTML=html;
+  document.getElementById('choixGo').addEventListener('click',function(){
+   closeChoix();document.getElementById('composer').scrollIntoView({behavior:'smooth'});});
+ }else{
+  html+='<div class="choix-list">'+targets.map(function(t,i){
+    return '<button type="button" class="choix-item" data-i="'+i+'"'+(t.deja?' disabled':'')+'>'
+     +'<span>'+esc(t.titre)+'<small>'+esc(t.sub)+'</small></span>'
+     +'<b>'+(t.deja?'✓ Déjà en '+(extra.labelCourt||extra.label).toLowerCase():'+'+fmt(extra.cents))+'</b></button>';
+   }).join('')+'</div>'
+   +'<p class="choix-note">Le supplément est rattaché à cette pizza précise : sur le ticket Square, la ligne « '
+   +esc(extra.labelCourt||extra.label)+' » arrive juste après elle et indique sur quelle pizza le mettre.</p>'
+   +'<div class="choix-actions"><button class="btn choix-cancel" id="choixCancel" type="button">Annuler</button></div>';
+  body.innerHTML=html;
+  body.querySelectorAll('.choix-item:not(:disabled)').forEach(function(b){
+   b.addEventListener('click',function(){attachSupplement(extra,targets[parseInt(b.dataset.i,10)]);});});
+ }
+ document.getElementById('choixCancel').addEventListener('click',closeChoix);
+ openChoix();choixFocus();}
+
+/* ---- Menu midi 10 € : choix de la pizza, puis de la boisson ---- */
+function openMenuMidi(extra){
+ var body=document.getElementById('choixBody');
+ function etapePizza(){
+  body.innerHTML='<p class="choix-cat">☀️ Menu midi · '+fmt(extra.cents)+'</p>'
+   +'<h3 id="choixTitre">Tu choisis quelle pizza ?</h3>'
+   +'<p class="choix-sous">1 pizza au choix parmi les 32 recettes + 1 canette 33 cl. Ton choix est écrit sur le ticket.</p>'
+   +Object.keys(CAT_LABELS).map(function(cat){
+     return '<p class="recette-group">'+CAT_LABELS[cat]+'</p><div class="chips">'
+      +CARTE[cat].map(function(p){
+        return '<button type="button" class="chip" data-recette="'+esc(p[0])+'" title="'+esc(p[1])+'" aria-label="Pizza '+esc(p[0])+' — ingrédients : '+esc(p[1])+'">'+esc(p[0])+'</button>';
+       }).join('')+'</div>';}).join('')
+   +'<div class="choix-actions"><button class="btn choix-cancel" id="choixCancel" type="button">Annuler</button></div>';
+  body.querySelectorAll('[data-recette]').forEach(function(b){
+   b.addEventListener('click',function(){etapeBoisson(b.dataset.recette);});});
+  document.getElementById('choixCancel').addEventListener('click',closeChoix);
+  openChoix();choixFocus();}
+ function etapeBoisson(recette){
+  body.innerHTML='<p class="choix-cat">☀️ Menu midi · '+fmt(extra.cents)+'</p>'
+   +'<h3 id="choixTitre">Et ta boisson ?</h3>'
+   +'<p class="choix-sous">Pizza choisie : <b>'+esc(recette)+'</b> — canette 33 cl incluse dans le menu.</p>'
+   +'<div class="chips">'+BOISSONS.map(function(b){
+     return '<button type="button" class="chip" data-boisson="'+esc(b)+'">🥤 '+esc(b)+'</button>';
+    }).join('')+'</div>'
+   +'<div class="choix-actions"><button class="btn choix-cancel" id="choixBack" type="button">← Changer de pizza</button>'
+   +'<button class="btn choix-cancel" id="choixCancel" type="button">Annuler</button></div>';
+  body.querySelectorAll('[data-boisson]').forEach(function(b){
+   b.addEventListener('click',function(){addMenuMidi(extra,recette,b.dataset.boisson);});});
+  document.getElementById('choixBack').addEventListener('click',etapePizza);
+  document.getElementById('choixCancel').addEventListener('click',closeChoix);
+  document.getElementById('choix').scrollTop=0;choixFocus();}
+ etapePizza();}
+function addMenuMidi(extra,recette,boisson){
+ var note='Pizza '+recette+' + Canette '+boisson;
+ var cur=cart.filter(function(l){return l.code===extra.code&&l.note===note;})[0];
+ if(cur)cur.qty++;
+ else cart.push({id:nextId++,kind:'extra',code:extra.code,name:extra.label,note:note,
+  menuRecette:recette,menuBoisson:boisson,cents:extra.cents,qty:1,supplements:[]});
+ closeChoix();renderAll();bump();
+ toast('Menu midi ajouté : pizza '+recette+' + canette '+boisson+' — '+fmt(extra.cents)+', écrit sur le ticket ☀️');
+ openDrawer();}
 function setMode(m,silent){
  if(mode===m)return;mode=m;slots=[];
  var before=cart.length;
@@ -738,9 +931,15 @@ function renderBuilder(){
  }
  h=document.createElement('h3');h.innerHTML=(mode==='emporter'?'4':'4')+' · Les petits plus <span class="script">clique pour ajouter</span>';form.appendChild(h);
  form.appendChild(chips(EXTRAS.map(function(e){
-   var q=cart.filter(function(l){return l.kind==='extra'&&l.code===e.code;}).reduce(function(a,l){return a+l.qty;},0);
+   var q=e.perPizza?cart.reduce(function(a,l){return a+(l.supplements||[]).filter(function(s){return s.code===e.code;}).length;},0)
+     :cart.filter(function(l){return l.kind==='extra'&&l.code===e.code;}).reduce(function(a,l){return a+l.qty;},0);
    return esc(e.label)+(q?' <span class="cnt">×'+q+'</span>':'');}),[],
    function(i){addExtra(EXTRAS[i].code,'');},function(i){return fmt(EXTRAS[i].cents);}));
+ var aidePlus=document.createElement('p');
+ aidePlus.style.cssText='font-weight:700;line-height:1.55;color:#5a4d2a;margin-top:12px';
+ aidePlus.innerHTML='🧀 <strong>Cheesy crust +2 €</strong> : on te demande sur quelle pizza l\'ajouter, et c\'est écrit sur le ticket. '
+  +'☀️ <strong>Menu midi 10 €</strong> : tu choisis ta pizza et ta boisson.';
+ form.appendChild(aidePlus);
 }
 
 function waHref(){
@@ -768,11 +967,16 @@ function renderCart(){
  if(!lines.length)box.innerHTML='<p class="vide-cart">Ton panier est vide 🍕<br>À emporter, la 2e pizza est offerte.<br><a href="#composer" id="videGo" style="text-decoration:underline;color:var(--or)">Composer mon panier</a></p>';
  lines.forEach(function(d){var l=d.line,row=document.createElement('div');row.className='line';
   var qtyHtml=l.kind==='pizza'?'':'<span class="qty"><button type="button" data-q="-1" aria-label="Diminuer">−</button><b>'+l.qty+'</b><button type="button" data-q="1" aria-label="Augmenter">+</button></span>';
-  row.innerHTML='<div class="inf">'+esc(d.title)+(d.sub?'<small>'+d.sub+'</small>':'')+qtyHtml+'</div>'
+  var suppHtml=d.supps&&d.supps.length?'<span class="supp-list">'+d.supps.map(function(sp){
+    return '<button type="button" class="supp-rm" data-supp="'+sp.idx+'" aria-label="Retirer : '+esc(sp.label)+'">✕ '+esc(sp.label)+'</button>';}).join('')+'</span>':'';
+  row.innerHTML='<div class="inf">'+esc(d.title)+(d.sub?'<small>'+d.sub+'</small>':'')+qtyHtml+suppHtml+'</div>'
     +'<span class="pr">'+(d.cents?fmt(d.cents):'Offerte')+'</span>'
     +'<button class="rm" type="button" aria-label="Retirer '+esc(d.title)+'">✕</button>';
   row.querySelector('.rm').addEventListener('click',function(){
     cart=cart.filter(function(x){return x.id!==l.id;});renderAll();});
+  row.querySelectorAll('[data-supp]').forEach(function(b){b.addEventListener('click',function(){
+    var retire=(l.supplements||[]).splice(parseInt(b.dataset.supp,10),1)[0];
+    renderAll();if(retire)toast(suppNom(retire)+' retiré de ta pizza '+retire.recette+'.');});});
   row.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){
     l.qty+=parseInt(b.dataset.q,10);
     if(l.qty<=0)cart=cart.filter(function(x){return x.id!==l.id;});
@@ -796,7 +1000,14 @@ function pay(errEl){
  var btns=[document.getElementById('bolPay'),document.getElementById('drawerPay')];
  btns.forEach(function(b){b.disabled=true;b.textContent='Redirection vers Square…';});
  errEl.classList.remove('show');
- var items=cart.map(function(l){return {code:l.code,qty:l.qty,note:l.note||''};});
+ /* Ticket Square : chaque supplément part juste après la pizza à
+    laquelle il est rattaché, avec sa note claire ; le menu midi
+    porte sa pizza et sa boisson dans sa note. */
+ var items=[];
+ cart.forEach(function(l){
+  items.push({code:l.code,qty:l.qty,note:l.note||''});
+  (l.supplements||[]).forEach(function(s){
+   items.push({code:s.code,qty:1,note:suppNote(l,s)});});});
  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({resto:'pizza',mode:mode,items:items})})
  .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
@@ -876,7 +1087,10 @@ function showFiche(name,anchor,pin){
  document.getElementById('ingCat').textContent=CAT_LABELS[r.cat]||'Panizza & douceurs';
  document.getElementById('ingName').textContent=name;
  document.getElementById('ingBody').innerHTML=ingPillsHTML(r.ing);
- document.getElementById('ingFoot').textContent=r.cat==='panizza'
+ document.getElementById('ingFoot').textContent=name==='Cheesy crust'
+   ?'+2 € · touche + puis choisis sur quelle pizza l\'ajouter'
+   :name==='Menu midi'?'10 € · touche + puis choisis ta pizza et ta boisson'
+   :r.cat==='panizza'
    ?(r.prix?r.prix+' · ':'')+'Touche + pour l\'ajouter au panier'
    :'Senior ou Méga · 1 achetée = 1 offerte à emporter'+(tactile()&&pin?' · touche encore pour la sélectionner':'');
  f.classList.toggle('pinned',fichePinned);
