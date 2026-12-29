@@ -141,8 +141,8 @@ section{padding:84px 0}
 .plat.hide{display:none}
 .note{margin-top:22px;font-weight:700;color:#cfc9b8;line-height:1.6}
 .composer{background:var(--creme);color:#141414;padding-bottom:190px}
-#signatures,#carte{padding-bottom:190px}
-@media(max-width:640px){.composer{padding-bottom:300px}#signatures,#carte{padding-bottom:280px}}
+#carte{padding-bottom:190px}
+@media(max-width:640px){.composer{padding-bottom:300px}#carte{padding-bottom:280px}}
 .comp-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:36px;margin-top:36px;align-items:start}
 .comp h3{font-size:26px;margin:22px 0 12px}
 .comp h3:first-child{margin-top:0}
@@ -1072,13 +1072,25 @@ function syncRecetteDetail(){
  var d=document.getElementById('recetteDetail');
  if(d)d.innerHTML=recetteDetailHTML();}
 syncRecetteDetail();
-var sectionsRecettes=new Set();
+/* L'encadré « Ce qu'il y a dedans ? » n'apparaît qu'à partir du menu
+   (la carte) ou dès un clic sur « Commander en ligne » : jamais sur
+   l'accueil, l'offre ou les signatures, et il se retire quand on
+   quitte la carte / la commande. */
+var sectionsRecettes=new Set(),encadreForce=false,encadreForceTimer=null;
+function majEncadre(){
+ document.body.classList.toggle('comp-actif',encadreForce||sectionsRecettes.size>0);}
 var obsRecettes=new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.isIntersecting)sectionsRecettes.add(e.target.id);else sectionsRecettes.delete(e.target.id);
- document.body.classList.toggle('comp-actif',sectionsRecettes.size>0);});},
+ if(e.target.id==='composer'&&e.isIntersecting){encadreForce=false;clearTimeout(encadreForceTimer);}
+ majEncadre();});},
  {rootMargin:'-12% 0px -30% 0px'});
-['signatures','carte','composer'].forEach(function(id){
+['carte','composer'].forEach(function(id){
  obsRecettes.observe(document.getElementById(id));});
+document.querySelectorAll('a[href="#composer"]').forEach(function(a){
+ a.addEventListener('click',function(){
+  encadreForce=true;majEncadre();
+  clearTimeout(encadreForceTimer);
+  encadreForceTimer=setTimeout(function(){encadreForce=false;majEncadre();},3000);});});
 var fichePinned=false,ficheName=null;
 function showFiche(name,anchor,pin){
  var r=RECETTES[name];if(!r)return;
