@@ -7,13 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - run: |
-          git show 366b1c9:prototype-site-pizza-delices-2.html > index.html
-          rm -f index2.html prototype-site-pizza-delices-2.html
+          mv prototype-site-pizza-delices-2.html index.html
+          rm -f index2.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html index2.html prototype-site-pizza-delices-2.html
+          git add -A
           git commit -m "Nouveau site Pizza Delices valide par terry"
           git push
