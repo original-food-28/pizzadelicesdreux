@@ -1,0 +1,22 @@
+name: indexnow
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          code1=$(curl -s -o /tmp/r1 -w "%{http_code}" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d '{"host":"pizzadelicesdreux.com","key":"b7e42f9a0c1d4e8f9a2b3c5d6e7f8012","keyLocation":"https://pizzadelicesdreux.com/b7e42f9a0c1d4e8f9a2b3c5d6e7f8012.txt","urlList":["https://pizzadelicesdreux.com/"]}')
+          echo "::notice::IndexNow Pizza HTTP $code1"
+          cat /tmp/r1; echo
+          code2=$(curl -s -o /tmp/r2 -w "%{http_code}" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" -d '{"host":"misterwok.fr","key":"5d9c1a7e3b4f48a2c6d0e9f1a2b3c4d5","keyLocation":"https://misterwok.fr/5d9c1a7e3b4f48a2c6d0e9f1a2b3c4d5.txt","urlList":["https://misterwok.fr/"]}')
+          echo "::notice::IndexNow MisterWOK HTTP $code2"
+          cat /tmp/r2; echo
+          rm -f .github/workflows/indexnow.yml
+          git config user.name "original-food-28"
+          git config user.email "mister.wok28@gmail.com"
+          git add -A .github/workflows/indexnow.yml
+          git commit -m "Retirer workflow temporaire IndexNow"
+          git push
